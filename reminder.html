@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <style>
+            html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+            body {
+                margin:0;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            }
+
+            .card{
+                width:500px;
+                height:180px;
+                border-radius:22px;
+                background:rgba(20, 20, 20, 0.9);
+                overflow:hidden;
+            }
+            .top{
+                display:flex; 
+                gap:16px; 
+                align-items:center;
+                padding:0 16px;
+                height: 60%;
+            }
+            .icon{
+                font-size:48px;
+            }
+            .title{
+                font-size: 20px;
+                font-weight:500;
+                line-height:1.1;
+                color: #fff;
+            }
+
+            .subtitle{
+                margin-top:3px;
+                font-size:14px;
+                font-weight:500;
+                line-height:1.1;
+                color: #fff;
+                opacity: 0.5;
+            }
+
+            .divider{
+                height:1px;
+                background:rgba(255,255,255,0.08);
+            }
+
+            .btns{
+                display:flex;
+                gap:12px; 
+                align-items:center;
+                justify-content: center;
+                background-color:rgba(255,255,255,0.1);
+                height: 40%;
+            }
+
+            .btn{
+                height: 16.5px;
+                padding: 10px 16px;
+                border-radius:100px;
+
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                color:rgba(255, 255, 255,0.8);
+
+                font-size:14px; font-weight:500;
+
+                display:flex; 
+                align-items:center; 
+                justify-content:center;
+
+                cursor:pointer; 
+                user-select:none;
+
+                transition: background 0.2s ease-in-out;
+            }
+            .btn:hover {
+                background:rgba(255, 255, 255, 0.1);
+            }
+
+            .btn.primary{
+                background:rgba(255, 255, 255, 0.2);
+                border:none;
+                padding: 12px 18px;
+            }
+            .btn.primary:hover {
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                padding: 10px 16px;
+                background:none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="top">
+                <div class="icon">😴</div>
+                <div>
+                    <div class="title">Almost time - 00:59</div>
+                    <div class="subtitle">Take a break and rest your eyes</div>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="btns">
+                <div class="btn primary" data-act="startBtnReminder">Start this break now</div>
+                <div class="btn" data-act="plus1BtnReminder">+ 1 min</div>
+                <div class="btn" data-act="plus5BtnReminder">+ 5 min</div>
+                <div class="btn" data-act="skipBtnReminder">Skip break</div>
+            </div>
+        </div>
+
+        <script>
+            const btns = document.querySelector('.btns');
+
+            btns.addEventListener('mouseenter', () => window.require("electron").ipcRenderer.send("overlayClickable"));
+            btns.addEventListener('mouseleave', () => window.require("electron").ipcRenderer.send("notOverlayClickable"));
+
+            document.querySelectorAll(".btn").forEach(b=>{
+                b.addEventListener("click", ()=> {
+                    const act = b.getAttribute("data-act");
+                    window.require("electron").ipcRenderer.send(act);
+                });
+            });
+        </script>
+    </body>
+</html>

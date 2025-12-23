@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+            :root{
+                --fg: rgba(255,255,255,.92);
+                --fg2: rgba(255,255,255,.78);
+                --fg3: rgba(255,255,255,.45);
+                --line: rgba(255,255,255,.18);
+                --pill: rgba(255,255,255,.12);
+                --pill2: rgba(255,255,255,.16);
+                --pillBorder: rgba(255,255,255,.10);
+                --shadow: 0 24px 80px rgba(0,0,0,.45);
+            }
+
+            *{ box-sizing:border-box; }
+            html,body{ height:100%; }
+            body {
+                margin:0;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            }
+
+            .frame {
+                height: 100%;
+                width: 100%;
+                overflow: hidden;
+                position relative;
+            }
+
+            .content {
+                height: 100%;
+                display:flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                text-align:center;
+                padding: 3% 0 2% 0%;
+                color: var(--fg);
+            }
+
+            .bg {
+                position: absolute;
+                background-image: url("https://dynamicwallpaper.club/landing-vids/1.png");
+
+
+                background-position: center;
+                background-size: cover;
+                z-index: -1;
+                inset: 0;
+
+                filter: brightness(0.6);
+                
+            }
+            .bg::after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                backdrop-filter: blur(40px);
+                pointer-events: none;
+            }
+
+            .currentTime {
+                font-size: 22px;
+                font-weight: 600;
+                letter-spacing: .2px;
+                color: #fff;
+                opacity: 0.8;
+            }
+
+
+            .mainGroup {
+                display:flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .title {
+                font-size: 60px;
+                font-weight: 800;
+                color: #fff;
+                letter-spacing: .2px;
+
+                margin-bottom: 30px;
+                padding: 0;
+            }
+
+            .subtitle {
+                font-size: 26px;
+                font-weight: 600;
+                color: #fff;
+                opacity: 0.8;
+                letter-spacing: .2px;
+
+                margin-top: 0;
+                margin-bottom: 60px;
+                padding: 0;
+            }
+
+            .devider {
+                width: 240px;
+                height: 2px;
+                background-color: #fff;
+                opacity: 0.2;
+                border-radius: 999px;
+                margin-top: 0;
+                margin-bottom: 60px;
+            }
+
+            .countdown {
+                font-size: 54px;
+                font-weight: 800;
+                color: #fff;
+                opacity: 0.6;
+                letter-spacing: .2px;
+
+                margin-top: 0;
+                margin-bottom: 40px;
+                padding: 0;
+            }
+
+
+            .bottomGroup {
+                display:flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            button {
+                padding: 9px 18px;
+                height: 39px;
+                border: none;
+                border-radius: 24px;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+
+                background: rgba(255, 255, 255, 0.4);
+                transition: all 0.2s ease-in-out;
+
+
+                .text {
+                    font-size: 17px;
+                    font-weight: 600;
+                    color: #fff;
+                    opacity: 0.9;
+                    transition: all 0.2s ease-in-out;
+                }
+
+                .icon {
+                    width:30px;
+                    height: 30px;
+                    color: #fff;
+                    opacity: 0.7;
+                    transition: all 0.2s ease-in-out;
+                }
+            }
+
+            button:hover{
+                background: rgba(255, 255, 255, 0.3);
+
+                .text {
+                    opacity: 0.6;
+                }
+
+                .icon {
+                    opacity: 0.5;
+                }
+            }
+
+
+
+            .hint {
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: .2px;
+                color: #fff;
+                opacity: 0.4;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="frame">
+            <div class="bg"></div>
+            <div class="content">
+                <p class="currentTime">Current time is 14:09</p>
+                <div class="mainGroup">
+                    <h1 class="title">Relax those eyes</h1>
+                    <h3 class="subtitle">Set your eyes on something distant until the countdown is over</h3>
+                    <div class="devider"></div>
+                    <h2 class="countdown">00:43</h2>
+                </div>
+                <div class="bottomGroup">
+                    <button class="skipBtn">
+                        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevrons-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7l5 5l-5 5" /><path d="M13 7l5 5l-5 5" /></svg></span>
+                        <span class="text">Skip</span>
+                    </button>
+                    <p class="hint">Press ESC twice to skip</p>
+                <div>
+            </div>
+        </div>
+
+    </body>
+    <script>
+        const TOPICS = [
+            {
+                topic: "Relax those eyes",
+                subtopics: [
+                {
+                    text: "Set your eyes on something distant until the countdown is over",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Close your eyes and just breathe — no effort, just rest",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Blink slowly and fully until the timer ends",
+                    code: "countdown",
+                    seconds: 20
+                }
+                ]
+            },
+            {
+                topic: "Hydrate check",
+                subtopics: [
+                {
+                    text: "Take 3 slow sips of water — don’t rush it",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Finish half a glass before the timer ends",
+                    code: "countdown",
+                    seconds: 30
+                },
+                {
+                    text: "Refill your bottle, then come back",
+                    code: "countdown",
+                    seconds: 20
+                }
+                ]
+            },
+            {
+                topic: "Move a bit",
+                subtopics: [
+                {
+                    text: "Do 10 push-ups (or wall push-ups) before the countdown ends",
+                    code: "countdown",
+                    seconds: 10
+                },
+                {
+                    text: "Stand up and stretch your shoulders + neck",
+                    code: "countdown",
+                    seconds: 25
+                },
+                {
+                    text: "Do 15 squats — slow and controlled",
+                    code: "countdown",
+                    seconds: 40
+                }
+                ]
+            },
+            {
+                topic: "Mini break",
+                subtopics: [
+                {
+                    text: "Hands off keyboard. Just chill until the timer ends",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Look away from the screen — no phone, no tabs",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Lean back and reset your posture",
+                    code: "countdown",
+                    seconds: 15
+                }
+                ]
+            },
+            {
+                topic: "Quick walk",
+                subtopics: [
+                {
+                    text: "Walk around the room until the timer ends",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Go get fresh air (even a window counts)",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Walk + shake out your hands",
+                    code: "countdown",
+                    seconds: 20
+                }
+                ]
+            },
+            {
+                topic: "Pet time",
+                subtopics: [
+                {
+                    text: "Give your pet some attention until the countdown ends",
+                    code: "countdown",
+                    seconds: 20
+                },
+                {
+                    text: "Play for a minute — quick reset for both of you",
+                    code: "countdown",
+                    seconds: 60
+                },
+                {
+                    text: "Say hi + a few pats, then back to work",
+                    code: "countdown",
+                    seconds: 20
+                }
+                ]
+            }
+        ]
+
+        const topic = TOPICS[Math.floor(Math.random() * TOPICS.length)]
+        const subtopic = topic.subtopics[Math.floor(Math.random() * topic.subtopics.length)]
+
+        document.querySelector(".title").innerText = topic.topic
+        document.querySelector(".subtitle").innerText = subtopic.text
+
+        if (subtopic.code == "countdown") {
+            secsLeft = subtopic.seconds
+            document.querySelector(".countdown").innerText = `${secsLeft} secs left`
+
+            const interval = setInterval(() => {
+                secsLeft -= 1
+                document.querySelector(".countdown").innerText = `${secsLeft} secs left`
+
+                if (secsLeft <= 0) {
+                    clearInterval(interval);
+
+                    ipcRenderer.send('complete');
+                }
+            }, 1000)
+        }
+
+
+        
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.querySelector('.currentTime');
+            timeElement.innerText = `Current time is ${now.getHours() < 10 ? '0'+now.getHours() : now.getHours()}:${now.getMinutes() < 10 ? '0'+now.getMinutes() : now.getMinutes()}`;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        const { ipcRenderer } = require('electron');
+
+        document.querySelector('.skipBtn').addEventListener('click', () => {
+            ipcRenderer.send('skipBtn');
+        })
+    </script>
+</html>

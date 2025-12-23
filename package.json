@@ -1,0 +1,47 @@
+{
+  "name": "blinky",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.0.12",
+    "png2icons": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.blinky.app",
+    "productName": "Blinky",
+    "files": [
+      "main.js",
+      "rest.html",
+      "settings.html",
+      "reminder.html",
+      "cursor.html",
+      "blinky.png",
+      "blinkyIcon.png",
+      "node_modules/**"
+    ],
+    "mac": {
+      "identity": null,
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "icons/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icons/icon.ico"
+    }
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  }
+}
